@@ -1,0 +1,203 @@
+/* Page de démonstration du Mode Noël (styles de la page, pas du module). */
+
+:root {
+    --fond: #f6f3ee;
+    --carte: #ffffff;
+    --texte: #1d2430;
+    --discret: #5f6b7a;
+    --bord: #e4ded4;
+    --accent: #b8322f;
+    --accent-texte: #ffffff;
+    color-scheme: light;
+}
+
+.demo-sombre {
+    --fond: #0f1720;
+    --carte: #16212d;
+    --texte: #e9eef4;
+    --discret: #9aa8b8;
+    --bord: #24323f;
+    --accent: #e0574f;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a {
+    color: inherit;
+}
+
+.demo-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 24px;
+}
+
+.demo-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+}
+
+.demo-nav {
+    display: flex;
+    gap: 20px;
+    font-size: 0.95rem;
+}
+
+.demo-nav a {
+    color: var(--discret);
+    text-decoration: none;
+}
+
+.demo-nav a:hover {
+    color: var(--texte);
+}
+
+.demo-contenu {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.demo-intro {
+    padding: 48px 0 56px;
+    max-width: 760px;
+}
+
+.demo-etiquette {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.demo-intro h1 {
+    margin: 0 0 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.demo-intro h1 span {
+    color: var(--discret);
+}
+
+.demo-chapo {
+    margin: 0 0 28px;
+    color: var(--discret);
+    font-size: 1.1rem;
+}
+
+.demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.demo-bouton {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-texte);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.demo-bouton--secondaire {
+    background: transparent;
+    color: var(--texte);
+    border-color: var(--bord);
+}
+
+.demo-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px 20px;
+    padding-top: 16px;
+}
+
+.demo-carte {
+    padding: 26px 24px;
+    border: 1px solid var(--bord);
+    border-radius: 14px;
+    background: var(--carte);
+}
+
+.demo-carte h2 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+}
+
+.demo-carte p {
+    margin: 0;
+    color: var(--discret);
+}
+
+.demo-code {
+    margin: 56px 0 24px;
+}
+
+.demo-code h2 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.demo-code pre {
+    overflow-x: auto;
+    padding: 20px;
+    border: 1px solid var(--bord);
+    border-radius: 12px;
+    background: var(--carte);
+    font-size: 0.9rem;
+}
+
+.demo-pied {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 24px 96px;
+    color: var(--discret);
+    text-align: center;
+}
+
+.demo-signature {
+    margin: 0;
+}
+
+/* Mode capture d'écran (demo/?capture) : aucun fondu */
+.demo-capture body,
+.demo-capture .noel-neige {
+    transition: none;
+}
+
+@media (max-width: 640px) {
+    .demo-entete {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

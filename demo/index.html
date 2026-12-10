@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mode Noël — démonstration</title>
+    <meta name="description" content="Démonstration du Mode Noël : neige animée, guirlande lumineuse et petites décorations de fêtes pour n'importe quel site web.">
+    <link rel="stylesheet" href="../noel.css">
+    <link rel="stylesheet" href="demo.css">
+    <script src="demo.js" defer></script>
+    <script src="../noel.js"
+            data-periode="toujours"
+            data-bonnet=".demo-logo"
+            data-houx=".demo-signature"
+            data-neige-posee=".demo-carte"
+            data-message="Joyeuses fêtes ✨"
+            defer></script>
+</head>
+<body>
+    <header class="demo-entete">
+        <a class="demo-logo" href="#">Mode Noël</a>
+        <nav class="demo-nav" aria-label="Menu de démonstration">
+            <a href="#fonctions">Fonctions</a>
+            <a href="#installer">Installer</a>
+            <a href="https://github.com/gabrielbarbia/mode-noel">GitHub</a>
+        </nav>
+    </header>
+
+    <main class="demo-contenu">
+        <section class="demo-intro">
+            <p class="demo-etiquette">Démonstration</p>
+            <h1>Une ambiance de fêtes, <span>sans alourdir votre site.</span></h1>
+            <p class="demo-chapo">
+                Neige en cristaux sur trois profondeurs, guirlande qui scintille, bonnet sur le logo,
+                houx et neige posée. Un seul script, aucune dépendance, et ça s'éteint tout seul après les fêtes.
+            </p>
+            <div class="demo-actions">
+                <button class="demo-bouton" type="button" data-theme-bascule>Essayer le thème sombre</button>
+                <a class="demo-bouton demo-bouton--secondaire" href="https://github.com/gabrielbarbia/mode-noel">Voir le code</a>
+            </div>
+        </section>
+
+        <section class="demo-grille" id="fonctions" aria-label="Fonctions">
+            <article class="demo-carte">
+                <h2>Neige réaliste</h2>
+                <p>Points lointains, cristaux qui tournent au premier plan, vent changeant et parallaxe au défilement.</p>
+            </article>
+            <article class="demo-carte">
+                <h2>Respectueux</h2>
+                <p>Clics qui traversent, pause quand l'onglet est caché, option « réduire les animations » respectée, bouton ❄ pour couper.</p>
+            </article>
+            <article class="demo-carte">
+                <h2>Automatique</h2>
+                <p>Actif du 1er décembre au 6 janvier par défaut. Couleurs adaptées aux fonds clairs comme sombres.</p>
+            </article>
+        </section>
+
+        <section class="demo-code" id="installer">
+            <h2>Installer en deux lignes</h2>
+<pre><code>&lt;link rel="stylesheet" href="noel.css"&gt;
+&lt;script src="noel.js" data-bonnet=".logo" defer&gt;&lt;/script&gt;</code></pre>
+        </section>
+    </main>
+
+    <footer class="demo-pied">
+        <p class="demo-signature">Fait avec soin pour les fêtes</p>
+    </footer>
+</body>
+</html>

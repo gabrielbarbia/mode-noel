@@ -1,0 +1,370 @@
+/* =====================================================================
+   MODE NOËL v1.0.0 — styles
+   https://github.com/gabrielbarbia/mode-noel · Licence MIT
+
+   Toutes les couleurs et positions sont des variables CSS : redéfinissez-les
+   (après ce fichier) pour accorder la décoration à votre site.
+   Le script ajoute la classe « noel-fond-sombre » sur <html> quand le fond
+   de la page est sombre : vos réglages pour le sombre vont dans ce sélecteur.
+   ===================================================================== */
+
+:root {
+    /* Neige qui tombe */
+    --noel-flocon: #ffffff;
+    /* --noel-flocon-contour : automatique (bleuté sur fond clair) — à définir seulement pour forcer une couleur */
+
+    /* Guirlande */
+    --noel-fil: #2f4a3a;
+    --noel-culot: #a3aaa6;
+    --noel-ampoule-1: #e5484d;
+    --noel-ampoule-2: #f5b83d;
+    --noel-ampoule-3: #3fa66a;
+    --noel-ampoule-4: #4aa8e0;
+    --noel-guirlande-haut: 0px;
+
+    /* Bonnet */
+    --noel-rouge: #d63a3a;
+    --noel-rouge-ombre: #a82a2f;
+    --noel-blanc: #ffffff;
+    --noel-fourrure-trait: rgba(0, 0, 0, 0.1);
+    --noel-bonnet-taille: 1.5em;
+    --noel-bonnet-haut: -0.8em;
+    --noel-bonnet-droite: -0.55em;
+    --noel-bonnet-rotation: 16deg;
+
+    /* Houx */
+    --noel-vert: #2f7d4a;
+    --noel-vert-clair: #3f9a5d;
+    --noel-baie: #d4282f;
+    --noel-houx-taille: 1.9em;
+
+    /* Neige posée */
+    --noel-neige-posee: #ffffff;
+    --noel-neige-posee-ombre: rgba(90, 120, 160, 0.35);
+    --noel-congere-haut: -9px;
+
+    /* Bouton ❄ et message */
+    --noel-bouton-fond: rgba(255, 255, 255, 0.86);
+    --noel-bouton-texte: #26384a;
+    --noel-bouton-bord: rgba(38, 56, 74, 0.14);
+    --noel-coin-bas: 16px;
+    --noel-coin-cote: 16px;
+
+    /* Superpositions (au-dessus du site, sous vos fenêtres modales si besoin) */
+    --noel-z-neige: 9990;
+    --noel-z-guirlande: 9991;
+    --noel-z-coin: 9992;
+}
+
+/* Réglages automatiques quand le fond du site est sombre */
+.noel-fond-sombre {
+    --noel-fil: #7f9c88;
+    --noel-culot: #7d8582;
+    --noel-fourrure-trait: rgba(255, 255, 255, 0);
+    --noel-neige-posee-ombre: rgba(0, 0, 0, 0.45);
+    --noel-bouton-fond: rgba(24, 28, 34, 0.8);
+    --noel-bouton-texte: #e8eef5;
+    --noel-bouton-bord: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Neige qui tombe ---------- */
+
+.noel-neige {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;          /* les clics passent à travers */
+    z-index: var(--noel-z-neige);
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.noel-neige--visible {
+    opacity: 1;
+}
+
+/* Classe à poser sur <html> pour masquer la neige (ex. pendant une visionneuse) */
+.noel-sans-neige .noel-neige {
+    display: none;
+}
+
+/* ---------- Guirlande lumineuse ---------- */
+
+.noel-guirlande {
+    position: absolute;            /* défile avec la page ; « fixe » la garde en haut de l'écran */
+    top: var(--noel-guirlande-haut);
+    left: 0;
+    width: 100%;
+    height: 36px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: var(--noel-z-guirlande);
+}
+
+.noel-guirlande--fixe {
+    position: fixed;
+}
+
+.noel-guirlande svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.noel-guirlande__fil {
+    fill: none;
+    stroke: var(--noel-fil);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+.noel-ampoule__culot {
+    fill: var(--noel-culot);
+}
+
+.noel-ampoule__verre {
+    fill: currentColor;
+}
+
+.noel-ampoule__reflet {
+    fill: #ffffff;
+    opacity: 0.6;
+}
+
+.noel-ampoule--c1 { color: var(--noel-ampoule-1); }
+.noel-ampoule--c2 { color: var(--noel-ampoule-2); }
+.noel-ampoule--c3 { color: var(--noel-ampoule-3); }
+.noel-ampoule--c4 { color: var(--noel-ampoule-4); }
+
+.noel-halo stop:first-child {
+    stop-opacity: 0.55;
+}
+
+.noel-halo stop:last-child {
+    stop-opacity: 0;
+}
+
+.noel-halo--1 stop { stop-color: var(--noel-ampoule-1); }
+.noel-halo--2 stop { stop-color: var(--noel-ampoule-2); }
+.noel-halo--3 stop { stop-color: var(--noel-ampoule-3); }
+.noel-halo--4 stop { stop-color: var(--noel-ampoule-4); }
+
+/* Scintillement : chaque ampoule a son rythme, pour un effet naturel */
+.noel-ampoule {
+    animation: noel-scintille 3.2s ease-in-out infinite;
+}
+
+.noel-ampoule--t2 { animation-duration: 2.7s; animation-delay: -1.1s; }
+.noel-ampoule--t3 { animation-duration: 3.8s; animation-delay: -2.3s; }
+.noel-ampoule--t4 { animation-duration: 2.3s; animation-delay: -0.6s; }
+.noel-ampoule--t5 { animation-duration: 4.4s; animation-delay: -3.1s; }
+
+@keyframes noel-scintille {
+    0%, 100% { opacity: 1; }
+    45% { opacity: 0.5; }
+    60% { opacity: 0.92; }
+}
+
+/* ---------- Bonnet de Noël ---------- */
+
+.noel-porte-deco {
+    position: relative;
+}
+
+.noel-bonnet {
+    position: absolute;
+    top: var(--noel-bonnet-haut);
+    right: var(--noel-bonnet-droite);
+    width: var(--noel-bonnet-taille);
+    height: auto;
+    aspect-ratio: 64 / 58;
+    transform: rotate(var(--noel-bonnet-rotation));
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+    pointer-events: none;
+    z-index: 2;
+}
+
+.noel-bonnet__tissu { fill: var(--noel-rouge); }
+.noel-bonnet__ombre { fill: var(--noel-rouge-ombre); }
+
+.noel-bonnet__fourrure,
+.noel-bonnet__pompon {
+    fill: var(--noel-blanc);
+    stroke: var(--noel-fourrure-trait);
+    stroke-width: 1;
+}
+
+/* ---------- Brin de houx ---------- */
+
+.noel-houx {
+    display: inline-block;
+    width: var(--noel-houx-taille);
+    height: auto;
+    aspect-ratio: 2 / 1;
+    margin-inline-start: 0.35em;
+    vertical-align: middle;
+    pointer-events: none;
+}
+
+.noel-houx__feuille { fill: var(--noel-vert); }
+.noel-houx__feuille--b { fill: var(--noel-vert-clair); }
+
+.noel-houx__nervure {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+}
+
+.noel-houx__baie { fill: var(--noel-baie); }
+
+.noel-houx__reflet {
+    fill: #ffffff;
+    opacity: 0.7;
+}
+
+/* ---------- Neige posée sur un élément ---------- */
+
+.noel-congere {
+    position: absolute;
+    top: var(--noel-congere-haut);
+    left: -2px;
+    right: -2px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 1px 1.5px var(--noel-neige-posee-ombre));
+}
+
+.noel-congere__neige {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--noel-neige-posee);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cpath d='M0 6C12 1 24 2 34 5C46 0 62 1 72 4C84 1 98 1 108 5C120 1 136 2 146 4C152 3 157 4 160 6L160 10C154 10 152 13 148 13C144 13 143 10 136 10L96 10C90 10 89 12.5 85 12.5C81 12.5 80 10 74 10L40 10C34 10 33 13.5 28 13.5C23 13.5 22 10 16 10L0 10Z'/%3E%3C/svg%3E") repeat-x left top / 160px 14px;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cpath d='M0 6C12 1 24 2 34 5C46 0 62 1 72 4C84 1 98 1 108 5C120 1 136 2 146 4C152 3 157 4 160 6L160 10C154 10 152 13 148 13C144 13 143 10 136 10L96 10C90 10 89 12.5 85 12.5C81 12.5 80 10 74 10L40 10C34 10 33 13.5 28 13.5C23 13.5 22 10 16 10L0 10Z'/%3E%3C/svg%3E") repeat-x left top / 160px 14px;
+}
+
+/* ---------- Coin : bouton ❄ et message de fêtes ---------- */
+
+.noel-coin {
+    position: fixed;
+    bottom: var(--noel-coin-bas);
+    left: var(--noel-coin-cote);
+    z-index: var(--noel-z-coin);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.noel-coin--droite {
+    left: auto;
+    right: var(--noel-coin-cote);
+    flex-direction: row-reverse;
+}
+
+.noel-coin > * {
+    pointer-events: auto;
+}
+
+.noel-bouton {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--noel-bouton-bord);
+    border-radius: 50%;
+    background: var(--noel-bouton-fond);
+    color: var(--noel-bouton-texte);
+    box-shadow: 0 4px 14px rgba(20, 30, 45, 0.12);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.noel-bouton:hover {
+    transform: rotate(30deg) scale(1.06);
+}
+
+.noel-bouton:focus-visible {
+    outline: 2px solid var(--noel-bouton-texte);
+    outline-offset: 3px;
+}
+
+.noel-bouton svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.noel-bouton__barre {
+    display: none;
+}
+
+.noel-bouton[aria-pressed="false"] {
+    opacity: 0.72;
+}
+
+.noel-bouton[aria-pressed="false"] .noel-bouton__barre {
+    display: inline;
+}
+
+.noel-message {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid var(--noel-bouton-bord);
+    border-radius: 999px;
+    background: var(--noel-bouton-fond);
+    color: var(--noel-bouton-texte);
+    font-size: 13px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 14px rgba(20, 30, 45, 0.1);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* Sur petit écran, le message du coin s'efface : seul le bouton reste */
+@media (max-width: 480px) {
+    .noel-message--coin {
+        display: none;
+    }
+}
+
+/* ---------- Accessibilité et impression ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .noel-ampoule {
+        animation: none;
+    }
+
+    .noel-bouton,
+    .noel-neige {
+        transition: none;
+    }
+
+    .noel-bouton:hover {
+        transform: none;
+    }
+}
+
+@media print {
+    .noel-neige,
+    .noel-guirlande,
+    .noel-coin,
+    .noel-bonnet,
+    .noel-houx,
+    .noel-congere {
+        display: none !important;
+    }
+}
