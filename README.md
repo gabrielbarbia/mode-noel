@@ -79,6 +79,8 @@ C'est tout : du 1er décembre au 6 janvier, la neige tombe et la guirlande s'all
 
 > 💡 Pour tester en dehors des fêtes : `data-periode="toujours"`.
 
+> 💡 Le message du coin est fixe : sur un site dont le contenu occupe toute la largeur, il peut passer devant un texte quand on fait défiler. Dans ce cas, masquez-le jusqu'à une largeur plus grande (`@media (max-width: 920px) { .noel-message--coin { display: none; } }`) ou écrivez plutôt votre message dans le pied de page (avec la classe `noel-message` pour reprendre le style de la pastille, ou votre propre style).
+
 ---
 
 ## 🎨 Personnaliser les couleurs
